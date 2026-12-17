@@ -1,0 +1,21 @@
+name = "idol-feed"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+
+# 30分ごとに各情報源を1回ずつ確認する
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "idol-feed"
+# 本番で使うときは `wrangler d1 create idol-feed` の結果に置き換える
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+SITE_NAME = "推し情報まとめ"
+# Web Push の送信者の連絡先（VAPID の subject）。公開前に運営者の連絡先に置き換える
+VAPID_SUBJECT = "mailto:operator@example.invalid"
+# 秘密の値は wrangler secret か .dev.vars で設定する:
+#   YOUTUBE_API_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY_JWK
