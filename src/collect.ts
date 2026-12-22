@@ -1,7 +1,7 @@
 import { filterByIdol } from "./match";
 import { sendPush, type VapidConfig } from "./push/webpush";
 import { fetchFeed } from "./sources/rss";
-import { fetchYouTube } from "./sources/youtube";
+import { fetchYouTube, fetchYouTubeFeed } from "./sources/youtube";
 import * as store from "./store";
 import type { Env, FetchedItem, Source } from "./types";
 
@@ -38,7 +38,8 @@ async function fetchSource(
   env: Env,
 ): Promise<{ items: FetchedItem[] | null; state: Record<string, string> }> {
   if (source.kind === "rss") return fetchFeed(source.identifier, source.state);
-  if (!env.YOUTUBE_API_KEY) throw new Error("YOUTUBE_API_KEY is not set");
+  // キーがなければ、キー不要のチャンネルフィードで取る
+  if (!env.YOUTUBE_API_KEY) return fetchYouTubeFeed(source.identifier, source.state);
   return fetchYouTube(source.identifier, env.YOUTUBE_API_KEY, source.state);
 }
 

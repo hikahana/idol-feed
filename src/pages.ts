@@ -28,7 +28,7 @@ function layout(siteName: string, title: string, body: string): string {
 <header><a href="/"><strong>${esc(siteName)}</strong></a></header>
 ${body}
 <footer>
-  <p>YouTube の情報は YouTube API Services を使って取得しています。写真は載せず、タイトルとリンクだけを載せています。</p>
+  <p>YouTube の情報は、YouTube が公開しているチャンネルの新着フィード、または YouTube API Services を使って取得しています。写真は載せず、タイトルとリンクだけを載せています。</p>
   <p><a href="/privacy">プライバシーポリシー</a></p>
 </footer>
 </body>
@@ -104,7 +104,7 @@ export function privacyPage(siteName: string): string {
 <h2>消し方</h2>
 <p>アイドルのページで通知を止めるか、ブラウザで通知の許可を取り消すと、宛先の情報を削除します。</p>
 <h2>YouTube のデータについて</h2>
-<p>このサイトは YouTube API Services を使って、公開されている動画のタイトル、投稿日時、リンクを取得しています。
+<p>このサイトは YouTube が公開しているチャンネルの新着フィード、または YouTube API Services を使って、公開されている動画のタイトル、投稿日時、リンクを取得しています。
 YouTube の<a href="https://www.youtube.com/t/terms">利用規約</a>と
 Google の<a href="https://policies.google.com/privacy">プライバシーポリシー</a>もあわせてご確認ください。
 YouTube から取得したデータは、30 日以内に更新できなかったものを削除します。</p>`,
